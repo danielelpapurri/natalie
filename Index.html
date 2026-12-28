@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#171326">
+<title>Los últimos créditos — Para Natalie</title>
+<style>
+:root{--ink:#f8f2ff;--muted:#c9bed7;--violet:#a98acb;--deep:#171326;--pink:#e7b9c9}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:var(--deep);color:var(--ink);font-family:Georgia,"Times New Roman",serif;overflow:hidden}
+button{font:inherit}
+#film{position:relative;width:100%;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 80%,#47375b 0%,#211a31 48%,#100e19 100%)}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,#12111e 0%,#30243e 66%,#59405c 100%);transition:background 1.5s}
+#stars{position:absolute;inset:0;opacity:.55;background-image:radial-gradient(1px 1px at 10% 15%,#fff 98%,transparent),radial-gradient(1px 1px at 28% 30%,#fff 98%,transparent),radial-gradient(2px 2px at 74% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 42%,#fff 98%,transparent),radial-gradient(1px 1px at 53% 11%,#fff 98%,transparent),radial-gradient(1px 1px at 42% 49%,#fff 98%,transparent);background-size:350px 250px}
+#scene-art{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;transition:opacity 1s}
+#scene-art svg{width:min(100%,1000px);height:76%;max-height:680px;overflow:visible}
+#scene-art .scene{opacity:0;transition:opacity 1.3s}
+#scene-art[data-scene="shop"] .shop,#scene-art[data-scene="bike"] .bike,#scene-art[data-scene="fair"] .fair,#scene-art[data-scene="kiss"] .kiss,#scene-art[data-scene="hug"] .hug,#scene-art[data-scene="cinema"] .cinema,#scene-art[data-scene="sofa"] .sofa,#scene-art[data-scene="beach"] .beach{opacity:1}
+#ground{fill:#171322;opacity:.52}
+#characters{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:clamp(100px,18vh,175px);pointer-events:none;transition:transform 1s}
+.couple{display:flex;align-items:flex-end;gap:clamp(0px,3vw,30px);transform-origin:50% 100%;animation:float 3.8s ease-in-out infinite}
+.avocado{width:clamp(105px,19vw,190px);height:auto;overflow:visible;filter:drop-shadow(0 16px 15px #0b091455)}
+.avocado.second{animation-delay:-1.4s}
+.body{transform-box:fill-box;transform-origin:50% 90%;animation:sway 3.8s ease-in-out infinite}
+.armL,.armR{transform-box:fill-box;transform-origin:50% 10%;animation:wave 2.8s ease-in-out infinite}
+.legL,.legR{transform-box:fill-box;transform-origin:50% 0%;animation:step 1.4s ease-in-out infinite}
+.second .armL{animation-delay:-.7s}.second .armR{animation-delay:-1.2s}
+#characters.action-bike .couple{animation:ride 1.2s ease-in-out infinite}
+#characters.action-kiss .couple{gap:0;transform:translateX(12px) scale(1.04)}
+#characters.action-hug .couple{gap:0;transform:translateX(0) scale(1.02)}
+#characters.action-hug .armR,#characters.action-hug .armL{animation:embrace 1.4s ease-in-out infinite}
+#characters.action-kiss .body{animation:lean 1.6s ease-in-out infinite}
+#characters.action-walk .couple{animation:walk 1.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes sway{0%,100%{transform:rotate(-1.5deg)}50%{transform:rotate(1.5deg)}}
+@keyframes wave{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(18deg)}}
+@keyframes step{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(10deg)}}
+@keyframes ride{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(5px) rotate(2deg)}}
+@keyframes lean{0%,100%{transform:rotate(0)}50%{transform:rotate(8deg) translateX(5px)}}
+@keyframes embrace{0%,100%{transform:rotate(-20deg)}50%{transform:rotate(30deg)}}
+@keyframes walk{0%,100%{transform:translateX(-10px)}50%{transform:translateX(10px)}}
+#bike-prop{position:absolute;bottom:clamp(95px,16vh,160px);left:50%;width:260px;height:110px;transform:translateX(-50%);opacity:0;transition:opacity .6s;pointer-events:none}
+#film.mode-bike #bike-prop{opacity:1}
+#credits{position:absolute;z-index:5;inset:0;display:flex;justify-content:center;align-items:flex-end;pointer-events:none}
+#credit-window{width:min(740px,92vw);height:56%;position:relative;overflow:hidden;mask-image:linear-gradient(transparent 0%,#000 13%,#000 83%,transparent 100%);-webkit-mask-image:linear-gradient(transparent 0%,#000 13%,#000 83%,transparent 100%)}
+#credit-roll{position:absolute;top:100%;left:0;width:100%;text-align:center;white-space:normal;transition:none}
+.credit-kicker{font:10px/1.7 Arial,sans-serif;letter-spacing:.34em;text-transform:uppercase;color:#d6c3e8}
+.credit-title{font-size:clamp(25px,5vw,47px);font-weight:normal;letter-spacing:.06em;line-height:1.18;margin:15px 0 20px;text-shadow:0 3px 25px #080610}
+.credit-copy{font-size:clamp(15px,2.3vw,19px);line-height:1.9;color:#eee5f3;max-width:600px;margin:0 auto}
+.credit-gap{height:clamp(70px,13vh,130px)}
+.credit-name{font-size:clamp(20px,3.6vw,29px);font-weight:normal;letter-spacing:.08em;color:#eadcf5}
+.credit-role{font:10px Arial,sans-serif;letter-spacing:.25em;text-transform:uppercase;color:#b9a9c9;margin:9px 0 18px}
+#heart-break{position:absolute;z-index:6;left:50%;top:40%;width:110px;height:100px;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+#heart-break svg{width:100%;height:100%;overflow:visible}
+#heart-break.show{animation:heartAppear 1.6s ease forwards}
+@keyframes heartAppear{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}25%{opacity:.95;transform:translate(-50%,-50%) scale(1)}70%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+#topline{position:absolute;z-index:10;top:22px;left:0;width:100%;text-align:center;font:9px Arial,sans-serif;letter-spacing:.35em;color:#e3d6ed;text-transform:uppercase;opacity:.8}
+#intro{position:absolute;z-index:20;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:28px;background:linear-gradient(180deg,#171326ed,#21182bea);transition:opacity 1.3s,visibility 1.3s}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-overline{font:10px Arial,sans-serif;letter-spacing:.35em;color:#c9b1dc;text-transform:uppercase}
+#intro h1{font-size:clamp(35px,8vw,74px);font-weight:normal;line-height:1.05;margin:22px 0 15px;letter-spacing:.04em}
+#intro p{max-width:480px;color:#d5c9df;font-size:16px;line-height:1.8}
+#start{margin-top:28px;padding:14px 30px;border:1px solid #b99bcf;border-radius:2px;background:transparent;color:#f7efff;font:10px Arial,sans-serif;letter-spacing:.24em;text-transform:uppercase;cursor:pointer;transition:.3s}
+#start:hover{background:#a98acb;color:#171326}
+#music-note{position:absolute;z-index:12;bottom:18px;left:0;width:100%;text-align:center;font:9px Arial,sans-serif;letter-spacing:.17em;color:#c9bed7;opacity:.75}
+#music-file{display:none}
+#time-left{position:absolute;z-index:12;top:22px;right:20px;font:10px Arial,sans-serif;letter-spacing:.12em;color:#d8cbe4;display:none}
+#final-black{position:absolute;z-index:30;inset:0;background:#08070d;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;opacity:0;visibility:hidden;transition:opacity 2s}
+#final-black.show{opacity:1;visibility:visible}
+#final-black div{max-width:560px}
+#final-black h2{font-weight:normal;font-size:clamp(26px,5vw,43px);letter-spacing:.08em}
+#final-black p{font-size:14px;line-height:2;color:#cbbfd5}
+#preview-tag{position:absolute;z-index:15;bottom:48px;left:50%;transform:translateX(-50%);font:9px Arial,sans-serif;letter-spacing:.15em;color:#d6c5e4;opacity:.65;white-space:nowrap}
+@media(max-width:560px){#scene-art svg{height:62%}#characters{padding-bottom:clamp(120px,23vh,190px)}.avocado{width:clamp(104px,29vw,150px)}#credit-window{height:52%}.credit-gap{height:70px}#bike-prop{bottom:125px;width:210px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<main id="film">
+ <div id="sky"></div><div id="stars"></div>
+ <div id="topline">Una historia en sus últimos créditos</div>
+ <div id="time-left"></div>
+ <div id="scene-art" data-scene="shop">
+  <svg viewBox="0 0 1000 650" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+   <defs><linearGradient id="sunset" x2="0" y2="1"><stop stop-color="#7e668f"/><stop offset="1" stop-color="#e1a9ae"/></linearGradient></defs>
+   <g class="scene shop">
+    <rect x="0" y="0" width="1000" height="650" fill="#6c536e" opacity=".16"/>
+    <rect x="115" y="110" width="770" height="430" rx="8" fill="#2a2236" stroke="#c7a6c9" stroke-width="5"/>
+    <rect x="145" y="140" width="710" height="365" fill="#dbc4bd" opacity=".9"/>
+    <path d="M145 255H855M145 370H855" stroke="#72566e" stroke-width="9"/>
+    <g fill="#a27b89"><path d="M195 205h90l-10 22h-70zM365 205h90l-10 22h-70zM535 205h90l-10 22h-70zM705 205h90l-10 22h-70z"/><path d="M195 320h90l-10 22h-70zM365 320h90l-10 22h-70zM535 320h90l-10 22h-70zM705 320h90l-10 22h-70z"/></g>
+    <g fill="#f3e5d5" stroke="#60485d" stroke-width="5"><path d="M190 180q30-30 60 0l-8 22h-44zM360 180q30-30 60 0l-8 22h-44zM530 180q30-30 60 0l-8 22h-44zM700 180q30-30 60 0l-8 22h-44z"/><path d="M190 295q30-30 60 0l-8 22h-44zM360 295q30-30 60 0l-8 22h-44zM530 295q30-30 60 0l-8 22h-44zM700 295q30-30 60 0l-8 22h-44z"/></g>
+    <rect x="420" y="410" width="160" height="95" fill="#4b394c"/><path d="M0 540H1000V650H0Z" fill="#3b2c43"/>
+   </g>
+   <g class="scene bike">
+    <rect width="1000" height="650" fill="url(#sunset)"/><circle cx="770" cy="155" r="70" fill="#f5d5b2" opacity=".8"/>
+    <path d="M0 440Q250 370 500 440T1000 430V650H0Z" fill="#302b3e"/>
+    <path d="M0 520H1000" stroke="#d6b6bc" stroke-width="5" stroke-dasharray="45 35" opacity=".6"/>
+    <g fill="none" stroke="#d7c3d2" stroke-width="8"><path d="M190 390L300 390L365 310L470 390L570 390"/><circle cx="300" cy="390" r="48"/><circle cx="570" cy="390" r="48"/><path d="M365 310L435 300L470 390M435 300L485 280"/></g>
+   </g>
+   <g class="scene fair">
+    <rect width="1000" height="650" fill="#302642"/>
+    <g stroke="#d9c4e7" stroke-width="7" fill="none"><circle cx="500" cy="280" r="190"/><circle cx="500" cy="280" r="15"/><path d="M500 90V470M310 280H690M365 145L635 415M635 145L365 415"/></g>
+    <g fill="#f4d5a7"><circle cx="500" cy="90" r="13"/><circle cx="690" cy="280" r="13"/><circle cx="500" cy="470" r="13"/><circle cx="310" cy="280" r="13"/><circle cx="365" cy="145" r="13"/><circle cx="635" cy="415" r="13"/><circle cx="635" cy="145" r="13"/><circle cx="365" cy="415" r="13"/></g>
+    <path d="M0 530H1000V650H0Z" fill="#211a30"/>
+   </g>
+   <g class="scene kiss">
+    <rect width="1000" height="650" fill="#6c526e" opacity=".3"/><circle cx="500" cy="250" r="180" fill="#f3c9ca" opacity=".13"/><path d="M0 500Q250 420 500 500T1000 490V650H0Z" fill="#30243a"/>
+    <g fill="#e5c6d8" opacity=".7"><path d="M150 130q-30-35-60 0q30 48 60 0"/><path d="M830 180q-30-35-60 0q30 48 60 0"/></g>
+   </g>
+   <g class="scene hug">
+    <rect width="1000" height="650" fill="#4e435f" opacity=".45"/><circle cx="500" cy="240" r="230" fill="#d9b4d6" opacity=".12"/><path d="M0 520Q250 470 500 520T1000 520V650H0Z" fill="#282136"/>
+   </g>
+   <g class="scene cinema">
+    <rect width="1000" height="650" fill="#11101a"/><rect x="170" y="90" width="660" height="360" rx="8" fill="#0a0911" stroke="#9c7aa9" stroke-width="8"/><rect x="190" y="110" width="620" height="320" fill="#4e476d"/><circle cx="500" cy="260" r="90" fill="#c9a3d0" opacity=".2"/><path d="M0 500H1000V650H0Z" fill="#1d1827"/>
+    <g fill="#d9c2e0"><circle cx="260" cy="550" r="12"/><circle cx="740" cy="550" r="12"/></g>
+   </g>
+   <g class="scene sofa">
+    <rect width="1000" height="650" fill="#55435d"/><rect x="630" y="115" width="240" height="175" rx="9" fill="#1b1926" stroke="#d4b5d1" stroke-width="9"/><rect x="650" y="135" width="200" height="135" fill="#88728f"/><path d="M100 430Q500 360 900 430V550H100Z" fill="#96778d" stroke="#d5b6cb" stroke-width="8"/><path d="M0 550H1000V650H0Z" fill="#272032"/>
+   </g>
+   <g class="scene beach">
+    <rect width="1000" height="650" fill="url(#sunset)"/><circle cx="500" cy="270" r="100" fill="#f7d8b7" opacity=".85"/><path d="M0 390Q220 350 420 400T1000 385V650H0Z" fill="#647b8a"/><path d="M0 475Q230 430 500 480T1000 465" fill="none" stroke="#c3d3d0" stroke-width="12"/><path d="M0 535Q240 490 500 540T1000 525V650H0Z" fill="#b99a87"/>
+   </g>
+  </svg>
+ </div>
+ <div id="characters">
+  <div class="couple">
+   <svg class="avocado first" viewBox="0 0 190 260" role="img" aria-label="Aguacatito animado">
+    <g class="body">
+     <path d="M95 8C48 8 9 84 9 151c0 67 37 99 86 99s86-32 86-99C181 84 142 8 95 8Z" fill="#477c2f" stroke="#2c5426" stroke-width="7"/>
+     <path d="M95 20C57 20 22 91 22 151c0 56 29 87 73 87s73-31 73-87C168 91 133 20 95 20Z" fill="#f0ed9a"/>
+     <path d="M95 139c-27 0-46 20-46 47 0 28 19 47 46 47s46-19 46-47c0-27-19-47-46-47Z" fill="#713708"/>
+     <ellipse cx="79" cy="177" rx="13" ry="17" fill="#e99b43"/>
+     <path d="M56 108q10-14 20 0M113 108q10-14 20 0" fill="none" stroke="#381b18" stroke-width="7" stroke-linecap="round"/>
+     <path d="M86 126q9 11 18 0" fill="none" stroke="#381b18" stroke-width="6" stroke-linecap="round"/>
+     <ellipse cx="52" cy="125" rx="10" ry="6" fill="#ee8b78"/><ellipse cx="139" cy="125" rx="10" ry="6" fill="#ee8b78"/>
+    </g>
+    <g fill="none" stroke="#381b18" stroke-width="7" stroke-linecap="round"><path class="armL" d="M24 157Q-3 139 2 111"/><path class="armR" d="M166 157Q193 140 186 111"/><path class="legL" d="M66 245l-15 12-13-4"/><path class="legR" d="M124 245l15 12 13-4"/></g>
+    <g fill="#381b18"><circle cx="2" cy="109" r="5"/><circle cx="186" cy="109" r="5"/></g>
+   </svg>
+   <svg class="avocado second" viewBox="0 0 190 260" role="img" aria-label="Segundo aguacatito animado">
+    <g class="body">
+     <path d="M95 8C48 8 9 84 9 151c0 67 37 99 86 99s86-32 86-99C181 84 142 8 95 8Z" fill="#477c2f" stroke="#2c5426" stroke-width="7"/>
+     <path d="M95 20C57 20 22 91 22 151c0 56 29 87 73 87s73-31 73-87C168 91 133 20 95 20Z" fill="#f0ed9a"/>
+     <path d="M95 139c-27 0-46 20-46 47 0 28 19 47 46 47s46-19 46-47c0-27-19-47-46-47Z" fill="#713708"/>
+     <ellipse cx="111" cy="177" rx="13" ry="17" fill="#e99b43"/>
+     <path d="M56 108q10-14 20 0M113 108q10-14 20 0" fill="none" stroke="#381b18" stroke-width="7" stroke-linecap="round"/>
+     <path d="M86 126q9 11 18 0" fill="none" stroke="#381b18" stroke-width="6" stroke-linecap="round"/>
+     <ellipse cx="52" cy="125" rx="10" ry="6" fill="#ee8b78"/><ellipse cx="139" cy="125" rx="10" ry="6" fill="#ee8b78"/>
+    </g>
+    <g fill="none" stroke="#381b18" stroke-width="7" stroke-linecap="round"><path class="armL" d="M24 157Q-3 139 2 111"/><path class="armR" d="M166 157Q193 140 186 111"/><path class="legL" d="M66 245l-15 12-13-4"/><path class="legR" d="M124 245l15 12 13-4"/></g>
+    <g fill="#381b18"><circle cx="2" cy="109" r="5"/><circle cx="186" cy="109" r="5"/></g>
+   </svg>
+  </div>
+ </div>
+ <svg id="bike-prop" viewBox="0 0 260 110" aria-hidden="true">
+  <g fill="none" stroke="#d9c4dc" stroke-width="5"><circle cx="55" cy="77" r="27"/><circle cx="205" cy="77" r="27"/><path d="M55 77L105 77L145 35L205 77L160 77L125 40L105 77M145 35h35l14 15M124 40h-25"/></g>
+  <path d="M111 29q22-20 43 0" fill="none" stroke="#d9c4dc" stroke-width="6" stroke-linecap="round"/>
+ </svg>
+ <div id="credits"><div id="credit-window"><div id="credit-roll"></div></div></div>
+ <div id="heart-break" aria-hidden="true"><svg viewBox="0 0 120 110"><path d="M60 98C48 83 8 57 8 31 8 4 42-3 60 24 78-3 112 4 112 31c0 26-40 52-52 67Z" fill="#a98acb"/><path d="M62 18L51 42l15 13-18 17 12 24" fill="none" stroke="#33233e" stroke-width="5" stroke-linecap="round"/><path d="M50 42L35 32M66 55l19-8M48 72l-15 8" stroke="#eadcf5" stroke-width="2" opacity=".8"/></svg></div>
+ <div id="music-note">UNA DESPEDIDA CONTADA EN RECUERDOS</div>
+ <div id="preview-tag">PROTOTIPO · VISTA PREVIA CINEMATOGRÁFICA</div>
+ <section id="intro">
+  <div class="intro-overline">31 de diciembre · una última historia</div>
+  <h1>Los últimos<br>créditos</h1>
+  <p>Hay historias que no terminan porque dejen de importar. A veces, simplemente llega el momento de despedirse.</p>
+  <button id="start">Comenzar la película</button>
+  <label for="music-file" style="margin-top:22px;color:#bcaaca;font:9px Arial,sans-serif;letter-spacing:.15em;cursor:pointer">CARGAR AUDIO PARA LA VISTA PREVIA</label>
+  <input id="music-file" type="file" accept="audio/*">
+ </section>
+ <section id="final-black"><div><div class="intro-overline">Fin de la película</div><h2>Gracias por haber sido parte de mi historia.</h2><p>Ojalá la vida te regale cosas bonitas. Aunque nuestros caminos sigan por separado, siempre voy a desearte lo mejor.</p><div class="credit-role">31 · 12 · 2026 — 23:57</div><p>Los últimos tres minutos quedan en silencio, para recibir el año nuevo.</p></div></section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const scenes=[
+ {id:'shop',action:'',title:'Donde empezó este recuerdo',copy:'Una tienda de zapatos. Una tarde cualquiera que, sin saberlo, iba a convertirse en parte de nuestra historia.'},
+ {id:'bike',action:'action-bike',title:'Los caminos que recorrimos',copy:'Dos aguacatitos sobre una moto, avanzando sin pensar demasiado en el destino. Lo bonito era compartir el camino.'},
+ {id:'fair',action:'',title:'Un mundo de luces',copy:'El parque de diversiones, las vueltas, las risas y esa sensación de que el tiempo podía detenerse un ratito.'},
+ {id:'kiss',action:'action-kiss',title:'Un instante que se queda',copy:'Un beso que guardaría entre esos recuerdos que uno no necesita explicar para saber cuánto significaron.'},
+ {id:'hug',action:'action-hug',title:'Un abrazo antes de partir',copy:'A veces un abrazo parece pequeño, pero puede guardar todo lo que las palabras no alcanzan a decir.'},
+ {id:'cinema',action:'',title:'La película de nosotros',copy:'Una sala de cine, una pantalla iluminada y la tranquilidad de estar compartiendo el mismo momento.'},
+ {id:'sofa',action:'action-walk',title:'Las cosas sencillas',copy:'Estar juntos, caminar, llegar a casa y mirar televisión. Hoy entiendo que también ahí vivían los recuerdos más grandes.'},
+ {id:'beach',action:'action-hug',title:'Frente al mar',copy:'Dos aguacatitos abrazados mientras cae el sol. Un último paisaje para guardar con cariño.'}
+];
+const endings=[
+'Natalie, no sé cómo resumir todo lo que significaste para mí. Me duele pensar que este año termina y que ya no voy a recibirlo a tu lado. Me habría gustado compartir contigo las últimas horas, mirar el reloj juntos y comenzar otro año con tu compañía. No fue así, y aceptar eso también duele. No quiero convertir esta despedida en un reclamo. Solo quería que supieras que hubo momentos contigo que hicieron mi vida más bonita, y que lamento no haber sabido vivir algunos de ellos como merecían. Hoy me toca despedirme, aunque una parte de mí hubiera querido que la historia fuera distinta. Gracias por lo que vivimos. De corazón, deseo que estés bien.',
+'Si pudiera elegir una última escena, habría elegido estar contigo cuando el año cambiara. Me habría gustado tenerte cerca, reírnos por cualquier cosa y recibir juntos ese primer minuto. En cambio, esta noche me encuentra aprendiendo a aceptar tu ausencia y a entender que no siempre las cosas terminan como uno las imaginó. Me duele no estar contigo, me duele todo lo que ya no podremos compartir y también me pesa pensar en lo que pudo haber sido. Aun así, no quiero despedirme con enojo. Quiero agradecerte por los recuerdos, por las pequeñas cosas y por los momentos que sí fueron nuestros. Ojalá el año que llega te trate bonito.',
+'Esta carta no intenta cambiar nada ni pedirte que vuelvas. Es solamente mi manera de despedir el año y de decirte que me habría gustado terminarlo contigo. Me duele que ya no estemos compartiendo este momento, que el abrazo de medianoche se quede en mi imaginación y que tantos planes se conviertan en recuerdos. Tal vez no supe estar a la altura de todo lo que vivimos; tal vez hubo cosas que habría querido hacer diferente. No puedo cambiar el pasado, pero sí puedo reconocer lo importante que fuiste para mí. Gracias por haber coincidido conmigo. Te deseo tranquilidad, alegría y un camino lleno de cosas buenas.',
+'Hay despedidas que uno quisiera escribir de otra manera. Esta es una de ellas. Me habría gustado terminar el año contigo, estar a tu lado cuando fueran las doce y sentir que todavía nos quedaban muchas historias por vivir. Me duele que no sea así. Me duele pensar en los días que ya no compartiré contigo y en las costumbres que ahora serán solo recuerdos. Pero no quiero que lo último que recibas de mí sea tristeza. También quiero que recuerdes que hubo cariño, ilusión y momentos que agradezco. Gracias por haber sido parte de mi año y de mi vida. Aunque hoy nuestros caminos se separen, deseo sinceramente que encuentres motivos para sonreír.'
+];
+const chosen=endings[Math.floor(Math.random()*endings.length)];
+const creditHTML=`
+<div class="credit-kicker">Una carta de despedida</div>
+<h2 class="credit-title">Para Natalie</h2>
+<div class="credit-copy">${chosen}</div>
+<div class="credit-gap"></div>
+<div class="credit-kicker">Una historia de dos</div><h2 class="credit-title">Los recuerdos</h2>
+${scenes.map((s,i)=>`<div class="credit-gap"></div><div class="credit-role">Recuerdo ${String(i+1).padStart(2,'0')}</div><div class="credit-name">${s.title}</div><div class="credit-copy">${s.copy}</div>`).join('')}
+<div class="credit-gap"></div><div class="credit-kicker">Créditos finales</div>
+<div class="credit-name">NATALIE</div><div class="credit-role">La persona a quien está dedicada esta historia</div>
+<div class="credit-gap"></div><div class="credit-name">DANIEL</div><div class="credit-role">Quien guarda estos recuerdos</div>
+<div class="credit-gap"></div><div class="credit-name">Gracias por haber sido parte de mi año.</div>
+<div class="credit-gap"></div><div class="credit-kicker">Fin</div><div class="credit-gap"></div>`;
+$('credit-roll').innerHTML=creditHTML;
+let audio=null, previewStart=0, active=false, sceneTimer=null, rollRAF=null, rollY=0, last=0, idx=0;
+const previewTag=$('preview-tag');
+$('music-file').addEventListener('change',e=>{
+ if(audio){audio.pause();URL.revokeObjectURL(audio.src)}
+ if(e.target.files[0]){audio=new Audio(URL.createObjectURL(e.target.files[0]));audio.loop=false}
+});
+function setScene(i){
+ idx=i;const s=scenes[i];$('scene-art').dataset.scene=s.id;
+ $('characters').className='';if(s.action)$('characters').classList.add(s.action);
+ $('film').classList.toggle('mode-bike',s.id==='bike');
+ $('music-note').textContent=s.title.toUpperCase();
+ if(i>0){const h=$('heart-break');h.classList.remove('show');void h.offsetWidth;h.classList.add('show')}
+}
+function begin(){
+ if(active)return;active=true;previewStart=performance.now();last=previewStart;rollY=0;
+ $('intro').classList.add('hide');$('credit-roll').style.top='100%';
+ if(audio){audio.currentTime=0;audio.play().catch(()=>{})}
+ setScene(0);
+ let elapsed=0;
+ sceneTimer=setInterval(()=>{elapsed+=1;let next=Math.min(scenes.length-1,Math.floor(elapsed/7));if(next!==idx)setScene(next)},1000);
+ function frame(t){
+  if(!active)return;
+  const dt=Math.min(50,t-last);last=t;rollY+=dt*.018;
+  $('credit-roll').style.transform=`translateY(${-rollY}px)`;
+  if(t-previewStart>61000){finishPreview();return}
+  rollRAF=requestAnimationFrame(frame);
+ }
+ rollRAF=requestAnimationFrame(frame);
+ previewTag.textContent='VISTA PREVIA EN REPRODUCCIÓN';
+}
+function finishPreview(){
+ active=false;clearInterval(sceneTimer);cancelAnimationFrame(rollRAF);
+ if(audio)audio.pause();
+ $('final-black').classList.add('show');
+ previewTag.textContent='FIN DE LA VISTA PREVIA';
+}
+$('start').addEventListener('click',begin);
+const realStart=new Date('2026-12-31T23:50:00-05:00').getTime();
+const musicStop=new Date('2026-12-31T23:57:00-05:00').getTime();
+const realEnd=new Date('2027-01-01T00:00:00-05:00').getTime();
+function clock(){
+ const now=Date.now();
+ if(now>=realEnd){active=false;clearInterval(sceneTimer);if(audio)audio.pause();$('final-black').classList.add('show');$('final-black').innerHTML='<div><div class="intro-overline">01 · 01 · 2027</div><h2>Esta historia llegó a su final.</h2><p>Gracias por haberla visto.</p></div>';return}
+ if(now>=musicStop&&now<realEnd){if(audio&&!audio.paused)audio.pause()}
+ if(now>=realStart&&now<realEnd){$('time-left').style.display='block';$('time-left').textContent='EXPERIENCIA HABILITADA'}
+}
+setInterval(clock,1000);clock();
+})();
+</script>
+</body>
+</html>
